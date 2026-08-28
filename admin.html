@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CRM Fibra - Panel de Control Supervisor</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f4f6f9; margin: 0; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .kpi-container { display: flex; gap: 15px; margin-bottom: 25px; }
+    .kpi-card { background: white; padding: 15px; border-radius: 6px; flex: 1; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .kpi-num { font-size: 24px; font-weight: bold; margin-top: 5px; }
+    table { width: 100%; background: white; border-collapse: collapse; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: #343a40; color: white; }
+    .badge { padding: 4px 8px; border-radius: 4px; color: white; font-size: 12px; font-weight: bold; }
+    .badge-ok { background: #28a745; }
+    .badge-warn { background: #ffc107; color: #333; }
+    .badge-danger { background: #dc3545; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h2>Dashboard de Operación y SLA (Supervisión)</h2>
+  <a href="index.html" style="color:#007bff;">Cerrar Sesión</a>
+</div>
+
+<!-- Tarjetas de Resumen KPI -->
+<div class="kpi-container">
+  <div class="kpi-card">
+    <div>OTs/OSs Activas</div>
+    <div class="kpi-num" style="color: #007bff;">12</div>
+  </div>
+  <div class="kpi-card">
+    <div>Afectaciones Emergentes (< 4h)</div>
+    <div class="kpi-num" style="color: #dc3545;">3</div>
+  </div>
+  <div class="kpi-card">
+    <div>Operación Diaria (< 72h)</div>
+    <div class="kpi-num" style="color: #28a745;">9</div>
+  </div>
+  <div class="kpi-card">
+    <div>Consumos Sincronizados Odoo</div>
+    <div class="kpi-num">45</div>
+  </div>
+</div>
+
+<!-- Tabla Monitoreo de Cuadrillas -->
+<h3>Monitoreo de Trabajos en Vivo</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Folio OT / OS</th>
+      <th>Cuadrilla</th>
+      <th>Tipo de Actividad</th>
+      <th>Inicio</th>
+      <th>SLA Límite</th>
+      <th>Estado SLA</th>
+      <th>Material Justificado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>OT-8812 / OS-9941</td>
+      <td>Cuadrilla 01 (Norte)</td>
+      <td>Afectación / Corte Fibra</td>
+      <td>08:15 AM</td>
+      <td>4 Horas</td>
+      <td><span class="badge badge-ok">En Tiempo (1h 20m)</span></td>
+      <td>50m Fibra 24H, 2 Manguitos</td>
+    </tr>
+    <tr>
+      <td>OT-8815 / OS-9945</td>
+      <td>Cuadrilla 04 (Sur)</td>
+      <td>Splitter Atenuado</td>
+      <td>05:30 AM</td>
+      <td>4 Horas</td>
+      <td><span class="badge badge-warn">Por Vencer (3h 40m)</span></td>
+      <td>1 Splitter 1x8</td>
+    </tr>
+    <tr>
+      <td>OT-7701 / OS-8102</td>
+      <td>Cuadrilla 02 (Este)</td>
+      <td>Reforzamiento Tramo C</td>
+      <td>Ayer 10:00 AM</td>
+      <td>72 Horas</td>
+      <td><span class="badge badge-ok">En Tiempo (22h transcurridas)</span></td>
+      <td>200m Fibra 12H, 1 Caja NAP</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
