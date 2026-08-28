@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CRM Fibra - Vista Técnico</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 15px; background: #f0f2f5; margin: 0; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    .btn-inicio { background: #28a745; color: white; border: none; padding: 12px; border-radius: 4px; width: 100%; font-weight: bold; cursor: pointer; }
+    .btn-fin { background: #dc3545; color: white; border: none; padding: 12px; border-radius: 4px; width: 100%; font-weight: bold; cursor: pointer; }
+    .timer-badge { background: #e9ecef; border-left: 4px solid #007bff; padding: 10px; margin: 15px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h3>Registro de Actividad</h3>
+    <a href="index.html" style="font-size:12px; color:#666;">Cerrar Sesión</a>
+  </div>
+  
+  <div class="form-group">
+    <label>Tipo de Evento:</label>
+    <select id="tipoEvento" onchange="actualizarSLA()">
+      <option value="4">Afectación / Emergencia (SLA: 4 hrs)</option>
+      <option value="4_atenuacion">Operación Diaria - Splitter Atenuado (SLA: 4 hrs)</option>
+      <option value="72_reforzamiento">Operación Diaria - Reforzamiento (SLA: 72 hrs)</option>
+      <option value="72_caja">Operación Diaria - Cambio / Caja Nueva (SLA: 72 hrs)</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <div class="form-group">
+      <label>N° OT:</label>
+      <input type="text" id="ot" placeholder="Ej. OT-8812">
+    </div>
+    <div class="form-group">
+      <label>N° OS:</label>
+      <input type="text" id="os" placeholder="Ej. OS-9941">
+    </div>
+  </div>
+
+  <div class="timer-badge">
+    <div><strong>SLA Establecido:</strong> <span id="slaTexto">4 Horas</span></div>
+    <div><strong>Hora Inicio:</strong> <span id="horaInicio">--:--:--</span></div>
+    <div><strong>Hora Fin:</strong> <span id="horaFin">--:--:--</span></div>
+  </div>
+
+  <div class="row" style="margin-bottom: 15px;">
+    <div><button class="btn-inicio" onclick="iniciarActividad()">▶ Iniciar</button></div>
+    <div><button class="btn-fin" onclick="finalizarActividad()">⏹ Finalizar</button></div>
+  </div>
+
+  <hr>
+
+  <h4>Materiales Consumidos (Odoo)</h4>
+  <div class="form-group">
+    <label>Insumo:</label>
+    <select id="materialOdoo">
+      <option value="SPL-1X8">Splitter PLC 1x8</option>
+      <option value="SPL-1X16">Splitter PLC 1x16</option>
+      <option value="CJ-EMP-NAP">Caja NAP Exterior</option>
+      <option value="FO-12H">Fibra Óptica 12H (Metros)</option>
+    </select>
+  </div>
+  
+  <div class="form-group">
+    <label>Cantidad Justificada:</label>
+    <input type="number" id="cantidad" placeholder="Cantidad usada">
+  </div>
+
+  <button style="background: #007bff; color: white; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: bold; cursor: pointer;" onclick="enviarTécnico()">
+    Cerrar OT/OS y Descontar Odoo
+  </button>
+</div>
+
+<script>
+  let tiempoInicio = null;
+
+  function actualizarSLA() {
+    const val = document.getElementById('tipoEvento').value;
+    document.getElementById('slaTexto').textContent = val.includes('72') ? "72 Horas" : "4 Horas";
+  }
+
+  function iniciarActividad() {
+    tiempoInicio = new Date();
+    document.getElementById('horaInicio').textContent = tiempoInicio.toLocaleTimeString();
+    alert("Actividad iniciada en el sistema.");
+  }
+
+  function finalizarActividad() {
+    if(!tiempoInicio) return alert("Inicia la actividad primero.");
+    document.getElementById('horaFin').textContent = new Date().toLocaleTimeString();
+    alert("Actividad marcada como completada.");
+  }
+
+  function enviarTécnico() {
+    alert("OT/OS guardada. Registro y material enviado a la cola de Odoo.");
+  }
+</script>
+
+</body>
+</html>
